@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book football match tickets - Watch El Clasico, Premier League, Champions League and more live.">
+    <title>Football Matches | TicketHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="football.css">
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="../home/index.html" class="nav-logo"><i class="fas fa-ticket-alt"></i><span>TicketHub</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../home/index.html" class="nav-link">Home</a></li>
+                <li><a href="football.html" class="nav-link active">Football</a></li>
+                <li><a href="../flights/flights.html" class="nav-link">Flights</a></li>
+                <li><a href="../concerts/concerts.html" class="nav-link">Concerts</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-auth" id="navAuth">
+                    <a href="../auth/login.html" class="btn-nav-login">Sign In</a>
+                    <a href="../auth/register.html" class="btn-nav-register">Sign Up</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display:none;">
+                    <span class="user-greeting" id="userGreeting">Hi, User</span>
+                    <button class="btn-nav-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-bg">
+            <div class="header-circle header-circle-1"></div>
+            <div class="header-circle header-circle-2"></div>
+        </div>
+        <div class="container">
+            <div class="page-header-content">
+                <span class="page-badge"><i class="fas fa-futbol"></i> Football</span>
+                <h1>Football <span class="gradient-text">Matches</span></h1>
+                <p>Book tickets to the biggest matches around the world</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search teams, leagues, stadiums...">
+                </div>
+                <div class="filter-chips">
+                    <button class="chip active" data-filter="all">All Matches</button>
+                    <button class="chip" data-filter="La Liga">La Liga</button>
+                    <button class="chip" data-filter="Premier League">Premier League</button>
+                    <button class="chip" data-filter="Champions League">Champions League</button>
+                    <button class="chip" data-filter="Serie A">Serie A</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="matches-section">
+        <div class="container">
+            <div class="matches-grid" id="matchesGrid">
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <h3>No matches found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 TicketHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../api/footballApi.js"></script>
+    <script src="football.js"></script>
+    <!-- TicketHub booking engine — overrides bookEvent() with full Swal2 flow -->
+    <script src="../home/booking.js"></script>
+</body>
+</html>

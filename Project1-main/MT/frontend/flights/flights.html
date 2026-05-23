@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and book flight tickets worldwide - Cairo, Dubai, London, New York and more.">
+    <title>Flights | TicketHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="flights.css">
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="../home/index.html" class="nav-logo"><i class="fas fa-ticket-alt"></i><span>TicketHub</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../home/index.html" class="nav-link">Home</a></li>
+                <li><a href="../football/football.html" class="nav-link">Football</a></li>
+                <li><a href="flights.html" class="nav-link active">Flights</a></li>
+                <li><a href="../concerts/concerts.html" class="nav-link">Concerts</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-auth" id="navAuth">
+                    <a href="../auth/login.html" class="btn-nav-login">Sign In</a>
+                    <a href="../auth/register.html" class="btn-nav-register">Sign Up</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display:none;">
+                    <span class="user-greeting" id="userGreeting">Hi, User</span>
+                    <button class="btn-nav-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-bg">
+            <div class="header-circle header-circle-1"></div>
+            <div class="header-circle header-circle-2"></div>
+        </div>
+        <div class="container">
+            <div class="page-header-content">
+                <span class="page-badge"><i class="fas fa-plane"></i> Flights</span>
+                <h1>Book Your <span class="gradient-text">Flight</span></h1>
+                <p>Search and book flights to destinations worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card">
+                <form id="searchForm" class="search-form">
+                    <div class="search-row">
+                        <div class="search-group">
+                            <label><i class="fas fa-plane-departure"></i> From</label>
+                            <input type="text" id="departure" placeholder="Departure city">
+                        </div>
+                        <div class="search-swap" id="swapCities"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="search-group">
+                            <label><i class="fas fa-plane-arrival"></i> To</label>
+                            <input type="text" id="destination" placeholder="Destination city">
+                        </div>
+                        <div class="search-group">
+                            <label><i class="fas fa-calendar"></i> Date</label>
+                            <input type="date" id="flightDate">
+                        </div>
+                        <div class="search-group">
+                            <label><i class="fas fa-chair"></i> Class</label>
+                            <select id="flightClass">
+                                <option value="all">All Classes</option>
+                                <option value="economy">Economy</option>
+                                <option value="business">Business</option>
+                                <option value="first">First Class</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-search"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="flights-section">
+        <div class="container">
+            <div class="flights-header">
+                <h2 id="resultsTitle">Available Flights</h2>
+                <span class="results-count" id="resultsCount">5 flights found</span>
+            </div>
+            <div class="flights-list" id="flightsList">
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-plane-slash"></i>
+                <h3>No flights found</h3>
+                <p>Try adjusting your search criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TicketHub. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../api/flightsApi.js"></script>
+    <script src="flights.js"></script>
+    <!-- TicketHub booking engine — overrides bookEvent() with full Swal2 flow -->
+    <script src="../home/booking.js"></script>
+</body>
+</html>

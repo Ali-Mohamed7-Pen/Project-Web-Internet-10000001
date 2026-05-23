@@ -1,0 +1,33 @@
+# ── Project root .htaccess ────────────────────────────────────────────────────
+# Fixes HTTP 405 Method Not Allowed for POST requests to PHP files.
+# Place this file in the ROOT of your htdocs project folder.
+# e.g.  C:\xampp\htdocs\tickethub\.htaccess
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Allow all standard HTTP methods (GET, POST, OPTIONS, HEAD)
+<LimitExcept GET POST HEAD OPTIONS PUT DELETE PATCH>
+    Require all denied
+</LimitExcept>
+
+# Prevent directory listings
+Options -Indexes +FollowSymLinks
+
+# Disable WebDAV — the #1 cause of 405 on POST in XAMPP
+<IfModule mod_dav.c>
+    Dav off
+</IfModule>
+<IfModule mod_dav_fs.c>
+    Dav off
+</IfModule>
+
+# Ensure PHP files run through the PHP interpreter
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+
+# Allow CORS for localhost development
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "http://localhost"
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, X-Requested-With"
+</IfModule>

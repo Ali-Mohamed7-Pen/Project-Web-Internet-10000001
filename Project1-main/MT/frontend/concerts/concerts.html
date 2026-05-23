@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book concert tickets - Amr Diab, Coldplay, The Weeknd, Ed Sheeran and more live events.">
+    <title>Concerts | TicketHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="concerts.css">
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="../home/index.html" class="nav-logo"><i class="fas fa-ticket-alt"></i><span>TicketHub</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../home/index.html" class="nav-link">Home</a></li>
+                <li><a href="../football/football.html" class="nav-link">Football</a></li>
+                <li><a href="../flights/flights.html" class="nav-link">Flights</a></li>
+                <li><a href="concerts.html" class="nav-link active">Concerts</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-auth" id="navAuth">
+                    <a href="../auth/login.html" class="btn-nav-login">Sign In</a>
+                    <a href="../auth/register.html" class="btn-nav-register">Sign Up</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display:none;">
+                    <span class="user-greeting" id="userGreeting">Hi, User</span>
+                    <button class="btn-nav-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-bg">
+            <div class="header-circle header-circle-1"></div>
+            <div class="header-circle header-circle-2"></div>
+        </div>
+        <div class="container">
+            <div class="page-header-content">
+                <span class="page-badge"><i class="fas fa-music"></i> Concerts</span>
+                <h1>Live <span class="gradient-text">Concerts</span></h1>
+                <p>Experience your favorite artists live on stage</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search artists, genres, venues...">
+                </div>
+                <div class="filter-chips">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="pop">Pop</button>
+                    <button class="chip" data-filter="rock">Rock</button>
+                    <button class="chip" data-filter="r&b">R&B</button>
+                    <button class="chip" data-filter="hip hop">Hip Hop</button>
+                    <button class="chip" data-filter="arabic">Arabic</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="concerts-section">
+        <div class="container">
+            <div class="concerts-grid" id="concertsGrid">
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-music"></i>
+                <h3>No concerts found</h3>
+                <p>Try adjusting your search or filter</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 TicketHub. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../api/concertsApi.js"></script>
+    <script src="concerts.js"></script>
+    <!-- TicketHub booking engine — overrides bookEvent() with full Swal2 flow -->
+    <script src="../home/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Allow POST requests to PHP files — fixes HTTP 405 from Apache/WebDAV
+<LimitExcept GET POST HEAD OPTIONS>
+    Require all denied
+</LimitExcept>
+
+# Ensure PHP files are processed correctly
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Follow symbolic links
+Options +FollowSymLinks
+
+# Disable WebDAV methods that interfere with POST
+<IfModule mod_dav.c>
+    Dav off
+</IfModule>
